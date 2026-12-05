@@ -52,9 +52,9 @@ Les composants clients sont également pré-rendus en HTML lors du build. Les AP
 
 ## Export statique : stratégie et contraintes
 
-**Validé comme orientation de la V0 :** produire un site vitrine exporté en fichiers statiques. Après configuration, `next build` doit générer un répertoire `frontend/out/` contenant les pages HTML et ressources pouvant être servies par un hébergement de fichiers statiques. Aucun serveur Next.js n'est alors nécessaire pour répondre aux requêtes publiques.
+**Validé et configuré pour la V0 :** produire un site vitrine exporté en fichiers statiques. La configuration `output: 'export'` de `frontend/next.config.mjs` demande à `next build` de générer le répertoire `frontend/out/`, qui contient les pages HTML et ressources à servir par un hébergement statique. Le build doit réussir pour que cet export soit disponible; aucun serveur Next.js n'est alors nécessaire pour répondre aux requêtes publiques.
 
-L'export n'est pas encore configuré. Le fichier `frontend/next.config.mjs` contient actuellement `cacheComponents: true` et `partialPrefetching: true`. **La documentation Next.js 16 indique que Cache Components et Partial Prefetching ne sont pas compatibles avec `output: 'export'`.** Avant d'activer l'export, ces options devront être retirées ou désactivées, puis le build devra être validé. Ce document ne modifie pas cette configuration.
+Cache Components (`cacheComponents`) et Partial Prefetching (`partialPrefetching`) ne sont pas activés. La documentation Next.js 16 indique qu'ils ne sont pas compatibles avec `output: 'export'`; Partial Prefetching requiert en outre Cache Components. Il ne faut donc pas réintroduire ces options tant que la V0 utilise l'export statique.
 
 Conséquences pratiques de l'export :
 
