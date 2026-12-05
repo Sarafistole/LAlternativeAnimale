@@ -85,17 +85,17 @@ Les variantes responsives de Tailwind CSS 4 permettent d'appliquer les styles à
 
 Les composants réutilisables doivent exprimer un rôle compréhensible et partager les règles visuelles pertinentes sans devenir des abstractions génériques prématurées. Les CSS Modules sont possibles pour un besoin complexe ciblé; Tailwind reste la méthode privilégiée.
 
-La maquette d'accueil validée comme orientation comprend :
+La page d'accueil comprend :
 
 - un en-tête avec logo, navigation et appel à l'action;
 - un carrousel principal de photographies avec flèches et indicateurs de pagination sur mobile et desktop;
-- des accès aux contenus consacrés aux chiens, chats et chevaux;
+- une présentation de l'accompagnement canin;
 - une présentation d'Alexandra, de son parcours et de ses valeurs : **Passion, Respect, Bienveillance**;
 - un carrousel de témoignages;
 - un appel à la prise de contact;
 - un pied de page avec les informations et liens utiles.
 
-Les règles exactes des carrousels (lecture automatique ou non, arrêt, comportement au changement de page, annonces aux technologies d'assistance) restent à définir. Toute bibliothèque éventuelle, y compris Embla Carousel, est à étudier avant adoption; aucune dépendance n'est validée ici.
+Le carrousel de témoignages utilise Embla Auto Scroll en boucle. Il peut être mis en pause par les interactions souris et tactiles; il respecte la préférence `prefers-reduced-motion` et conserve des commandes accessibles au clavier.
 
 ## Accessibilité et mouvement
 

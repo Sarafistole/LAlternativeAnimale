@@ -1,12 +1,12 @@
 # L'Alternative Animale
 
-Site web vitrine de **L'Alternative Animale**, EURL fondée et dirigée par Alexandra Sanchez, dédiée à son activité d'éducation canine et d'accompagnement animalier dans le Vallespir (Pyrénées-Orientales, 66).
+Site web vitrine de **L'Alternative Animale**, EURL fondée et dirigée par Alexandra Sanchez, dédiée à l'éducation et à l'accompagnement comportemental des chiens dans le Vallespir (Pyrénées-Orientales, 66).
 
 Ce projet est conçu et développé bénévolement par **Sarah Sanchez (Sarafistole)**, également dans le cadre de son apprentissage du développement logiciel et web (*Software & Web Development*).
 
 ## Contexte du projet
 
-L'Alternative Animale propose un accompagnement éducatif et comportemental destiné aux propriétaires de chiens, de chats et de chevaux.
+L'Alternative Animale propose un accompagnement éducatif et comportemental destiné aux chiens et à leurs humains.
 
 Le projet numérique a pour vocation d'accompagner le développement de l'entreprise à travers la conception progressive d'une plateforme web regroupant sa présence en ligne, ses prestations, ses ressources pédagogiques, le suivi de ses clients et la gestion de son activité professionnelle.
 
@@ -33,7 +33,7 @@ Le développement de la plateforme est organisé en quatre phases successives.
 
 - Présentation de l'entreprise et de sa philosophie.
 - Présentation de l'éducatrice, de son parcours et de ses qualifications.
-- Présentation des prestations par espèce et type d'accompagnement.
+- Présentation des prestations canines et des modalités d'accompagnement.
 - Consultation des tarifs.
 - Livre d'or et témoignages clients.
 - Formulaire de contact.
