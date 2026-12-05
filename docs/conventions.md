@@ -51,11 +51,11 @@ L'alias `@/` est configuré dans `frontend/jsconfig.json` vers `frontend/src/`. 
 
 ## Style JavaScript et CSS
 
-Les fichiers actuels utilisent des guillemets doubles et des points-virgules. Garder ce style cohérent jusqu'à ce qu'un formateur configuré fixe les détails automatiquement.
+Les fichiers actuels utilisent des guillemets doubles et des points-virgules. Prettier est configuré pour appliquer le formatage; utiliser ses scripts plutôt que corriger manuellement des différences de style.
 
 **État actuel :** ESLint est configuré avec les règles Core Web Vitals de Next.js dans `frontend/eslint.config.mjs`; le script `npm run lint` lance ESLint.
 
-**À configurer :** Prettier est retenu comme outil de formatage souhaité, mais n'est pas encore installé ni configuré. Il faudra définir sa configuration dans une étape dédiée, puis choisir comment éviter les conflits éventuels avec ESLint. Cette documentation n'ajoute pas de dépendance ni de configuration.
+**État actuel :** Prettier est installé et configuré pour le frontend. `npm run format` applique le formatage et `npm run format:check` vérifie les fichiers sans les modifier. ESLint reste l'outil d'analyse statique; Prettier est l'outil de formatage.
 
 Tailwind CSS est la solution de style privilégiée. Les classes utilitaires doivent rester lisibles et refléter le rôle visuel de l'élément. Les CSS Modules sont réservés aux besoins ciblés où les utilitaires ne sont pas adaptés ou deviennent difficiles à maintenir; ils ne remplacent pas les tokens partagés.
 
@@ -70,6 +70,23 @@ Tailwind CSS est la solution de style privilégiée. Les classes utilitaires doi
 - Vérifier régulièrement les rendus mobile et desktop, les liens, le build et les parcours au clavier. Introduire Playwright lorsque des parcours fonctionnels justifient des tests automatisés.
 
 L'objectif d'accessibilité du projet est WCAG 2.2 niveau AA. Une vérification automatisée peut aider à trouver certains défauts, mais ne remplace pas les essais manuels et l'évaluation des parcours réels.
+
+## Sécurité et confidentialité
+
+Le dépôt public peut contenir du code source, de la documentation, des ressources graphiques autorisées et des exemples fictifs. Il ne doit pas contenir de données privées de l'entreprise ou de ses clients.
+
+- Ne jamais committer de mot de passe, token, clé API, identifiant sensible ou accès administrateur.
+- Ne jamais versionner de vraies données clients, des informations concernant leurs chiens, des informations de contact reçues, des données financières ou des statistiques d'exploitation.
+- Pour les tests et la documentation, utiliser des exemples fictifs ou des données de démonstration explicitement identifiées comme telles.
+- Conserver les secrets dans des variables d'environnement non versionnées ou dans le gestionnaire de secrets de l'hébergeur. Ne jamais placer un secret dans le code client ou dans une variable `NEXT_PUBLIC_*`.
+- Documenter les noms des variables nécessaires dans un `.env.example` sans valeur sensible; ce fichier peut être versionné uniquement s'il ne contient que des noms et des exemples fictifs.
+- Avant chaque commit, examiner les fichiers suivis, les nouveaux fichiers et le diff préparé pour détecter les données sensibles.
+- Effectuer un scan de secrets lorsqu'une configuration sensible est ajoutée et avant une publication importante.
+- Éviter de journaliser des données personnelles; ne conserver que les informations techniques nécessaires au diagnostic.
+- Pour les futures API, prévoir la validation des entrées, l'authentification, les autorisations et une configuration sécurisée côté serveur avant toute mise en production.
+- Ne pas considérer `.gitignore` comme une protection des données : il ne retire pas du suivi un fichier déjà committé et n'efface pas une donnée de l'historique Git.
+
+L'architecture actuelle est un frontend statique sans backend métier. Ces règles décrivent les pratiques à respecter dès maintenant et les exigences à intégrer si des services privés sont développés ultérieurement; elles ne signifient pas que ces services ou protections sont déjà implémentés.
 
 ## Conventions Git
 

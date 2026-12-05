@@ -43,7 +43,7 @@ Les tokens sont centralisés dans `frontend/src/app/globals.css` :
 3. Les couleurs, tailles de texte et espacements sont exposés à Tailwind via `@theme`; les alias sémantiques utilisent `@theme inline`.
 4. Les échelles fluides ci-dessous sont les valeurs initiales de la V0; elles pourront être ajustées après vérification sur les vrais contenus, sans changer les couleurs officielles.
 
-Les alias `background` et `foreground` restent temporairement disponibles pour préserver les classes déjà présentes dans la page de démarrage, qui n'est pas modifiée à cette étape. Pour le nouveau code, employer les tokens sémantiques explicites.
+Les alias `background` et `foreground` restent disponibles pour compatibilité. Pour le nouveau code, employer les tokens sémantiques explicites.
 
 Tailwind CSS transforme les variables `@theme` en utilitaires et variantes correspondants. Il faut donc conserver les noms dans les espaces de noms prévus plutôt que déclarer une variable arbitraire en s'attendant à ce qu'une classe Tailwind en découle.
 
@@ -88,14 +88,14 @@ Les composants réutilisables doivent exprimer un rôle compréhensible et parta
 La page d'accueil comprend :
 
 - un en-tête avec logo, navigation et appel à l'action;
-- un carrousel principal de photographies avec flèches et indicateurs de pagination sur mobile et desktop;
+- un hero responsive avec un appel à l'action; aucun carrousel de photographies fonctionnel n'est actuellement intégré;
 - une présentation de l'accompagnement canin;
 - une présentation d'Alexandra, de son parcours et de ses valeurs : **Passion, Respect, Bienveillance**;
 - un carrousel de témoignages;
-- un appel à la prise de contact;
-- un pied de page avec les informations et liens utiles.
+- un bandeau d'appel à la prise de contact;
+- un pied de page avec présentation du projet et crédits provisoires.
 
-Le carrousel de témoignages utilise Embla Auto Scroll en boucle. Il peut être mis en pause par les interactions souris et tactiles; il respecte la préférence `prefers-reduced-motion` et conserve des commandes accessibles au clavier.
+Le carrousel de témoignages utilise Embla Auto Scroll en boucle. Il peut être mis en pause par les interactions souris et tactiles; il respecte la préférence `prefers-reduced-motion` et conserve des commandes accessibles au clavier. Les données fictives de démonstration sont séparées des données publiables et limitées à l'environnement de développement; aucune donnée de démonstration n'est publiée en production.
 
 ## Accessibilité et mouvement
 
@@ -115,8 +115,7 @@ Les animations doivent rester discrètes et respecter `prefers-reduced-motion`. 
 - Ajustement visuel de l'échelle typographique et des espacements à partir des contenus réels.
 - Largeurs de contenu, rayons et éventuelles ombres.
 - Breakpoints personnalisés éventuels et comportements responsive détaillés.
-- États visuels des composants et comportements précis des carrousels.
-- Choix d'une bibliothèque de carrousel, si une bibliothèque s'avère nécessaire.
+- Validation des comportements responsive, clavier, tactiles et de réduction du mouvement sur les carrousels.
 - Sources et autorisations des photographies et autres ressources graphiques.
 
 ## Références

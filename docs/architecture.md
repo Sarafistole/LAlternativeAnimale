@@ -27,7 +27,7 @@ Le frontend est l'unique application à développer en phase 1. Le backend Djang
 
 ## Stack et organisation du frontend
 
-**Validé pour la V0 :** Next.js 16 avec App Router, React, JavaScript/JSX, Tailwind CSS 4, Node.js et npm. TypeScript est exclu du périmètre de la V0. ESLint est déjà configuré; Prettier est souhaité, mais reste à configurer ultérieurement.
+**Validé pour la V0 :** Next.js 16 avec App Router, React 19, JavaScript/JSX, Tailwind CSS 4, Node.js et npm. TypeScript est exclu du périmètre de la V0. ESLint et Prettier sont configurés pour l'analyse statique et le formatage.
 
 Dans `frontend/src/app/`, les conventions Next.js définissent les routes et leurs layouts. La structure applicative peut se développer au rythme des besoins, en séparant sans surarchitecture :
 
@@ -67,7 +67,7 @@ Conséquences pratiques de l'export :
 
 ### Formulaire de contact
 
-Un export statique ne peut pas traiter directement une soumission de formulaire sur le serveur du site. Le formulaire devra s'appuyer soit sur un prestataire externe, soit sur un endpoint hébergé séparément et conçu pour recevoir la soumission. Le choix reste ouvert : il devra prendre en compte le RGPD, la localisation des données, la protection contre le spam, la fiabilité et le coût. Aucun secret d'accès à un service ne doit être placé dans le JavaScript livré au navigateur.
+La route `/contact` actuelle est une page provisoire : elle ne contient ni formulaire fonctionnel ni collecte de données. Un export statique ne peut pas traiter directement une soumission de formulaire sur le serveur du site. Si un formulaire est retenu, il devra s'appuyer soit sur un prestataire externe, soit sur un endpoint hébergé séparément et conçu pour recevoir la soumission. Le choix reste ouvert : il devra prendre en compte le RGPD, la localisation des données, la protection contre le spam, la fiabilité et le coût. Aucun secret d'accès à un service ne doit être placé dans le JavaScript livré au navigateur.
 
 ### Réversibilité
 
@@ -83,9 +83,42 @@ Les photographies originales de l'activité sont privilégiées, sous réserve d
 
 ## Qualité, confidentialité et sécurité
 
-La qualité se vérifie notamment par le lint, le build de production, les parcours clavier, l'affichage mobile et desktop, l'accessibilité, les liens, les formulaires et les métadonnées SEO. Playwright pourra être introduit progressivement pour automatiser les parcours qui deviennent stables.
+La qualité se vérifie notamment par le lint, le formatage, le build de production, les parcours clavier, l'affichage mobile et desktop, l'accessibilité, les liens, les formulaires et les métadonnées SEO. Les scripts disponibles sont décrits dans `frontend/package.json`.
 
-La collecte de données doit être minimale et justifiée. Les choix relatifs aux formulaires, aux services externes, aux cookies éventuels et aux données personnelles devront être documentés avant leur mise en production. Les données confidentielles et secrets ne doivent jamais être publiés dans les ressources statiques.
+### Frontière entre les éléments publics et privés
+
+**État actuel :** la V0 est un frontend vitrine destiné à une diffusion publique et exporté en fichiers statiques. Le backend prévu n'est pas créé, et le dépôt ne fournit actuellement ni espace privé, ni stockage de données d'activité, ni traitement serveur de soumissions. Les pages et ressources placées dans l'export ou dans `frontend/public/` sont accessibles publiquement. Le dépôt peut contenir du code et de la documentation techniques, mais ne doit pas servir de stockage aux données privées de l'entreprise.
+
+**Éléments pouvant être publics**, après vérification de leur contenu et de leurs droits :
+
+- le code source du frontend et les futurs composants techniques non sensibles;
+- les pages vitrines, le design system et les ressources graphiques autorisées à être publiées;
+- la documentation technique et des exemples de configuration fictifs, sans valeur d'accès réelle.
+
+**Éléments privés, à ne pas versionner ni inclure dans les ressources publiques :**
+
+- les statistiques réelles de trafic, de conversion et les tableaux de bord;
+- les informations de contact transmises par les visiteurs;
+- les données des clients et les informations relatives à leurs chiens;
+- les informations financières, devis et factures;
+- les journaux d'accès qui contiennent des données personnelles;
+- les secrets, clés API, mots de passe, identifiants et accès administrateur.
+
+### Principes pour les évolutions futures
+
+Ces principes décrivent des exigences à appliquer si les besoins conduisent à développer des services privés. Ils ne signifient pas que ces protections existent déjà dans la V0 :
+
+- conserver les données d'activité dans des services de stockage privés, avec des contrôles d'accès effectués côté serveur;
+- authentifier les utilisateurs et appliquer des autorisations adaptées aux fonctions d'administration;
+- gérer les secrets avec des variables d'environnement non versionnées ou un gestionnaire de secrets de l'hébergeur; fournir uniquement des noms et des valeurs fictives dans `.env.example`;
+- concevoir les futures API avec validation des entrées, contrôles d'accès et configuration sécurisée;
+- limiter la collecte aux données nécessaires, définir leur usage et leur durée de conservation avant mise en production;
+- réserver les statistiques d'exploitation aux personnes explicitement autorisées;
+- ne placer aucun secret dans le code client, les variables `NEXT_PUBLIC_*`, les fichiers JavaScript générés ou les fichiers publics.
+
+Les variables `NEXT_PUBLIC_*` sont destinées aux valeurs publiables dans le navigateur : elles ne constituent jamais un emplacement pour un secret. Le fichier `.gitignore` aide à éviter l'ajout accidentel de fichiers locaux, mais ne protège ni une donnée déjà suivie par Git ni l'historique du dépôt. Toute donnée confidentielle détectée doit être traitée comme exposée, même si le dépôt est encore privé.
+
+La collecte de données doit être minimale et justifiée. Les choix relatifs aux formulaires, aux services externes, aux cookies éventuels et aux données personnelles devront être documentés avant leur mise en production.
 
 ## Évolution prévue : phase 2
 
