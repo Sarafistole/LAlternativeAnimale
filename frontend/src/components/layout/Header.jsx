@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const navigationItems = [
@@ -16,12 +17,14 @@ export default function Header() {
           href="/"
           className="flex shrink-0 items-center gap-2 rounded-sm text-brand-anthracite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
         >
-          <span
-            aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-dashed border-brand-cyan-strong bg-brand-cyan/10 text-[0.625rem] font-bold tracking-wide"
-          >
-            Logo
-          </span>
+          <Image
+            src="/images/branding/logo-alternative-animale.png"
+            alt=""
+            width={2048}
+            height={2048}
+            unoptimized
+            className="size-10 shrink-0 object-contain sm:size-11 lg:size-12"
+          />
           <span className="text-[0.8125rem] leading-none font-bold whitespace-nowrap sm:text-sm lg:text-base">
             L&apos;Alternative Animale
           </span>

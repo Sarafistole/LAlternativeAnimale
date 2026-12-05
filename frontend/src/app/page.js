@@ -1,4 +1,5 @@
 import Header from "@/components/layout/Header";
+import AnimalQuickLinks from "@/components/sections/home/AnimalQuickLinks";
 import Hero from "@/components/sections/home/Hero";
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <AnimalQuickLinks />
       </main>
     </>
   );
