@@ -1,17 +1,21 @@
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import AboutPreview from "@/components/sections/home/AboutPreview";
-import AnimalQuickLinks from "@/components/sections/home/AnimalQuickLinks";
+import ContactBanner from "@/components/sections/home/ContactBanner";
 import Hero from "@/components/sections/home/Hero";
+import TestimonialsPreview from "@/components/sections/home/TestimonialsPreview";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main className="flex flex-col gap-section">
         <Hero />
-        <AnimalQuickLinks />
         <AboutPreview />
+        <TestimonialsPreview />
+        <ContactBanner />
       </main>
+      <Footer />
     </>
   );
 }

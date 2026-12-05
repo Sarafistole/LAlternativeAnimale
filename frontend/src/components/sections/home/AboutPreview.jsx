@@ -4,12 +4,12 @@ export default function AboutPreview() {
   return (
     <section
       aria-labelledby="about-preview-title"
-      className="bg-brand-white px-page py-section"
+      className="bg-brand-white px-page"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-y-5 lg:grid-cols-2 lg:items-center lg:gap-x-12 lg:gap-y-4">
         <h2
           id="about-preview-title"
-          className="text-center text-[clamp(1.1rem,5.5vw,2rem)] leading-tight font-bold whitespace-nowrap text-brand-orange lg:col-start-2 lg:row-start-1 lg:text-left lg:text-[clamp(1.75rem,2.8vw,2.5rem)]"
+          className="text-center text-[clamp(1.1rem,5.5vw,2rem)] leading-tight font-bold whitespace-nowrap text-brand-orange lg:col-start-2 lg:row-start-1 lg:self-start lg:text-left lg:text-[clamp(1.75rem,2.8vw,2.5rem)]"
         >
           Alex, votre accompagnante
         </h2>
@@ -35,7 +35,7 @@ export default function AboutPreview() {
 
         <p className="text-base leading-relaxed text-brand-anthracite lg:col-start-2 lg:row-start-2">
           Comportementaliste et éducatrice, je vous propose un accompagnement
-          personnalisé, bienveillant et respectueux des besoins de votre animal
+          personnalisé, bienveillant et respectueux des besoins de votre chien
           et de votre relation.
         </p>
 

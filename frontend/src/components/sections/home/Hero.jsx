@@ -1,3 +1,5 @@
+import ContactCta from "@/components/ui/ContactCta";
+
 export default function Hero() {
   return (
     <section
@@ -39,14 +41,12 @@ export default function Hero() {
             Mieux se comprendre, vivre mieux ensemble.
           </h1>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-brand-white">
-            Éducation et accompagnement comportemental des chiens, chats et
-            chevaux, près de Perpignan.
+            Éducation et accompagnement comportemental des chiens, près de
+            Perpignan.
           </p>
 
           <div className="mt-6 flex w-full justify-center lg:mt-4 lg:justify-start">
-            <span className="inline-flex items-center justify-center rounded-full bg-brand-orange px-5 py-3 text-sm font-bold text-brand-white">
-              Se faire accompagner
-            </span>
+            <ContactCta>Se faire accompagner</ContactCta>
           </div>
         </div>
 

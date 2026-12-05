@@ -1,0 +1,68 @@
+const DEMO_TESTIMONIALS = [
+  {
+    id: "demo-1",
+    author: { name: "Camille Delorme" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-2",
+    author: { name: "Noé Valmont" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-3",
+    author: { name: "Léonie Brévant" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-4",
+    author: { name: "Maël Rivière" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-5",
+    author: { name: "Inès Courval" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque facilisis.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-6",
+    author: { name: "Sacha Montclair" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-7",
+    author: { name: "Anaïs Valfrois" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec ante.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+  {
+    id: "demo-8",
+    author: { name: "Éliott Verneuil" },
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa. Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum.",
+    avatar: null,
+    rating: null,
+    isDemo: true,
+  },
+];
+
+export default DEMO_TESTIMONIALS;

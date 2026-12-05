@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ContactCta from "@/components/ui/ContactCta";
 
 const navigationItems = [
   { label: "Accueil", href: "/" },
@@ -12,10 +13,10 @@ const navigationItems = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-anthracite/10 bg-brand-white">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-page py-2.5 sm:py-3">
+      <div className="flex w-full items-center gap-4 px-page py-[clamp(0.625rem,_calc(0.554rem_+_0.36vw),_0.875rem)]">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-sm text-brand-anthracite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
+          className="flex shrink-0 items-center gap-[clamp(0.5rem,_calc(0.357rem_+_0.357vw),_0.625rem)] rounded-sm text-brand-anthracite focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
         >
           <Image
             src="/images/branding/logo-alternative-animale.png"
@@ -23,23 +24,23 @@ export default function Header() {
             width={2048}
             height={2048}
             unoptimized
-            className="size-10 shrink-0 object-contain sm:size-11 lg:size-12"
+            className="size-[clamp(2.5rem,_calc(2.214rem_+_1.429vw),_3.5rem)] shrink-0 object-contain"
           />
-          <span className="text-[0.8125rem] leading-none font-bold whitespace-nowrap sm:text-sm lg:text-base">
+          <span className="text-[clamp(0.8125rem,_calc(0.714rem_+_0.491vw),_1.15625rem)] leading-none font-bold whitespace-nowrap">
             L&apos;Alternative Animale
           </span>
         </Link>
 
-        <div className="ml-auto hidden items-center gap-8 lg:flex">
+        <div className="ml-auto hidden items-center gap-[clamp(2rem,_calc(1.077rem_+_1.442vw),_2.375rem)] lg:flex">
           <nav aria-label="Navigation principale" className="flex items-center">
-            <ul className="flex items-center gap-4 xl:gap-6">
+            <ul className="flex items-center gap-[clamp(1rem,_calc(2.88vw_-_0.846rem),_1.75rem)]">
               {navigationItems.map(({ label, href }) => (
                 <li key={href}>
                   {href === "/" ? (
                     <Link
                       href={href}
                       aria-current="page"
-                      className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-sm text-sm font-bold text-brand-orange-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
+                      className="flex min-h-[clamp(2.75rem,_calc(2.606rem_+_0.714vw),_3.25rem)] flex-col items-center justify-center gap-1 rounded-sm text-[clamp(0.875rem,_calc(0.83rem_+_0.223vw),_1.03125rem)] font-bold text-brand-orange-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
                     >
                       <span>{label}</span>
                       <span
@@ -48,7 +49,7 @@ export default function Header() {
                       />
                     </Link>
                   ) : (
-                    <span className="flex min-h-11 items-center text-sm font-semibold text-brand-anthracite">
+                    <span className="flex min-h-[clamp(2.75rem,_calc(2.606rem_+_0.714vw),_3.25rem)] items-center text-[clamp(0.875rem,_calc(0.83rem_+_0.223vw),_1.03125rem)] font-semibold text-brand-anthracite">
                       {label}
                     </span>
                   )}
@@ -57,9 +58,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <span className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-4 py-2 text-sm font-bold text-brand-white">
-            Nous contacter
-          </span>
+          <ContactCta>Nous contacter</ContactCta>
         </div>
 
         <div
