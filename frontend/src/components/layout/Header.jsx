@@ -11,7 +11,7 @@ const navigationItems = [
 
 export default function Header() {
   return (
-    <header className="relative z-10 border-b border-brand-anthracite/10 bg-brand-white">
+    <header className="sticky top-0 z-50 border-b border-brand-anthracite/10 bg-brand-white">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-page py-2.5 sm:py-3">
         <Link
           href="/"
