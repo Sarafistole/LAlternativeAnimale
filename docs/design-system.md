@@ -13,12 +13,12 @@ Le design system rassemble les règles visuelles et d'interaction partagées afi
 
 - Univers professionnel, chaleureux, naturel, accessible et convivial.
 - Typographie principale : Quicksand.
-- Palette de marque articulée autour du bleu et de l'orange, sur une dominante blanche.
+- Palette officielle : cyan `#08B1EE`, orange `#FF8200`, blanc `#FFFFFF` et anthracite `#263442`.
 - Couleurs de texte suffisamment sombres pour préserver la lisibilité.
 - Photographies originales de l'activité privilégiées, sous réserve de leurs droits d'utilisation.
 - Interface sobre et moderne, pensée pour les usages mobiles et desktop.
 
-Les valeurs hexadécimales, nuances, contrastes précis, tailles typographiques, espacements, rayons, ombres et breakpoints complémentaires restent **à confirmer**. Aucune valeur de marque ne doit être inventée dans le code ou présentée comme validée avant la décision correspondante.
+Les couleurs ci-dessus sont les couleurs officielles et ne doivent pas être modifiées sans validation. Les nuances secondaires décrites plus bas sont des dérivés à usage fonctionnel, pas de nouvelles couleurs officielles.
 
 ## Tokens et Tailwind CSS 4
 
@@ -28,49 +28,56 @@ Tailwind CSS 4 permet de définir les tokens qui doivent produire des classes ut
 
 | Famille de tokens | Espace de noms Tailwind CSS 4 | Exemples de noms à définir |
 | --- | --- | --- |
-| Couleurs | `--color-*` | `--color-brand-primary`, `--color-brand-accent`, `--color-text-primary`, `--color-surface` |
+| Couleurs | `--color-*` | `--color-brand-cyan`, `--color-text-primary`, `--color-surface-page` |
 | Familles de polices | `--font-*` | `--font-sans` |
-| Tailles de texte | `--text-*` | `--text-body`, `--text-heading` |
-| Graisses et rythme typographique | `--font-weight-*`, `--leading-*`, `--tracking-*` | À nommer selon les besoins réels |
-| Espacement | `--spacing-*` | À définir une fois l'échelle validée |
+| Tailles de texte | `--text-*` | `--text-display`, `--text-heading`, `--text-subheading` |
+| Graisses et rythme typographique | `--font-weight-*`, `--leading-*`, `--tracking-*` | Graisses Tailwind standard; ajouter d'autres tokens selon les besoins |
+| Espacement | `--spacing-*` | `--spacing-page`, `--spacing-section`, `--spacing-stack` |
 | Points de rupture | `--breakpoint-*` | À définir si les valeurs Tailwind par défaut ne répondent pas aux besoins |
 | Rayons, ombres, transitions | `--radius-*`, `--shadow-*`, `--ease-*` | À définir seulement si l'interface en a besoin |
 
-Les exemples ci-dessus sont des **noms de tokens**, pas des valeurs graphiques arrêtées. Leur valeur et leur nombre restent à confirmer.
+Les tokens sont centralisés dans `frontend/src/app/globals.css` :
 
-Organisation recommandée lors de la future intégration :
+1. Les tokens `brand-*` conservent les valeurs de marque ou nomment explicitement leurs nuances dérivées.
+2. Les tokens sémantiques décrivent leur usage (`text-primary`, `surface-page`, `link-cyan`).
+3. Les couleurs, tailles de texte et espacements sont exposés à Tailwind via `@theme`; les alias sémantiques utilisent `@theme inline`.
+4. Les échelles fluides ci-dessous sont les valeurs initiales de la V0; elles pourront être ajustées après vérification sur les vrais contenus, sans changer les couleurs officielles.
 
-1. Centraliser dans le CSS global les tokens de marque partagés qui doivent générer des classes Tailwind.
-2. Employer des noms sémantiques décrivant l'usage (`text-primary`, `surface`, `focus`), plutôt que des noms liés uniquement à une teinte ou à un composant.
-3. Utiliser `@theme` pour les tokens reliés aux utilitaires Tailwind; réserver les variables CSS ordinaires (`:root`) aux valeurs dynamiques ou internes qui ne doivent pas créer d'utilitaire.
-4. N'ajouter une nouvelle valeur qu'après avoir vérifié qu'un token existant ne convient pas.
-
-Schéma indicatif, **non exécutable tant que les valeurs ne sont pas choisies** :
-
-```css
-@theme {
-  --color-brand-primary: /* valeur de marque validée */;
-  --font-sans: /* famille Quicksand et éventuelles fontes de repli */;
-}
-```
+Les alias `background` et `foreground` restent temporairement disponibles pour préserver les classes déjà présentes dans la page de démarrage, qui n'est pas modifiée à cette étape. Pour le nouveau code, employer les tokens sémantiques explicites.
 
 Tailwind CSS transforme les variables `@theme` en utilitaires et variantes correspondants. Il faut donc conserver les noms dans les espaces de noms prévus plutôt que déclarer une variable arbitraire en s'attendant à ce qu'une classe Tailwind en découle.
 
 ## Typographie
 
-Quicksand est la famille principale validée. Les tailles, graisses, hauteurs de ligne et usages précis (titres, texte courant, libellés) restent à établir à partir des contenus réels et de tests de lisibilité.
+Quicksand est intégrée localement avec `next/font/local` afin d'éviter une requête de police vers un fournisseur tiers au chargement du site. Les fichiers WOFF2 statiques de la plage latine sont fournis pour les graisses 400, 500, 600 et 700; la notice et le texte de la licence SIL Open Font License 1.1 les accompagnent dans `frontend/src/app/fonts/OFL.txt`. Les fontes locales sont incluses à la compilation et servies par le site.
 
-La stratégie de chargement de la police — fichiers hébergés avec le site ou autre source — reste à confirmer. Elle devra prendre en compte la performance, la disponibilité, les conditions d'utilisation et la confidentialité. Prévoir une famille de repli cohérente sans considérer ses paramètres comme une validation de la charte.
+Usages retenus :
+
+- Titres : graisse 600 ou 700.
+- Texte courant : graisse 400 ou 500.
+- Navigation et boutons : graisse 600 ou 700.
+- `font-sans` utilise Quicksand; `next/font/local` génère aussi une fonte de repli système.
+
+L'échelle initiale utilise `text-display` (`clamp(2.25rem, 1.5rem + 3vw, 3.75rem)`), `text-heading` (`clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem)`) et `text-subheading` (`clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem)`). Le texte courant conserve l'échelle Tailwind standard, notamment `text-base`. Les valeurs fluides évoluent avec la largeur de la fenêtre tout en restant bornées.
 
 ## Couleurs et lisibilité
 
-Le bleu et l'orange servent de couleurs de marque; le blanc reste dominant. Des rôles sémantiques devront distinguer au minimum les surfaces, le texte, les liens, les actions, les bordures, les états et le focus. Les couleurs de texte sombres et les contrastes nécessaires priment sur une application décorative de la palette.
+Les tokens sémantiques actuels définissent les surfaces de page, les surfaces cyan et orange, les textes principaux et inversés, les textes sur cyan et orange, ainsi que les liens cyan et orange. Les couleurs de texte sur les couleurs officielles vives sont anthracite. Les couleurs officielles sont :
 
-Les combinaisons définitives devront être contrôlées pour les textes, les composants d'interface et les états de focus au regard de l'objectif WCAG 2.2 AA. Ne pas communiquer une information uniquement par la couleur.
+| Premier plan | Arrière-plan | Contraste | Usage |
+| --- | --- | ---: | --- |
+| Anthracite `#263442` | Blanc `#FFFFFF` | 12,71:1 | Texte principal |
+| Anthracite `#263442` | Cyan `#08B1EE` | 5,16:1 | Texte sur surface cyan |
+| Anthracite `#263442` | Orange `#FF8200` | 5,11:1 | Texte sur surface orange |
+| Blanc `#FFFFFF` | Cyan `#08B1EE` | 2,46:1 | Insuffisant pour du texte |
+| Blanc `#FFFFFF` | Orange `#FF8200` | 2,49:1 | Insuffisant pour du texte |
+| Cyan `#08B1EE` | Orange `#FF8200` | 1,01:1 | Ne pas juxtaposer comme seuls repères |
+
+Les variantes `brand-cyan-strong` (`#05739B`, 5,34:1 sur blanc) et `brand-orange-strong` (`#A65500`, 5,36:1 sur blanc) sont des dérivés plus foncés destinés notamment aux liens sur fond blanc. Elles ne remplacent pas les couleurs officielles. Les ratios sont calculés selon la formule WCAG et satisfont le seuil AA de 4,5:1 pour le texte courant dans les combinaisons indiquées. Le contraste doit être vérifié à nouveau pour chaque combinaison réelle de texte, surface, état et focus; ne jamais communiquer une information par la couleur seule.
 
 ## Espacements et mise en page responsive
 
-La conception est mobile-first : commencer par une mise en page utilisable sur un petit écran, puis ajouter les adaptations nécessaires aux écrans plus larges. Les espacements, largeurs de contenu, tailles de médias et règles de grille doivent former un système cohérent, mais leurs valeurs restent à confirmer.
+La conception est mobile-first : commencer par une mise en page utilisable sur un petit écran, puis ajouter les adaptations nécessaires aux écrans plus larges. Les tokens d'espacement initiaux sont `page` (`clamp(1rem, 0.75rem + 2vw, 2rem)`), `section` (`clamp(3rem, 2rem + 4vw, 6rem)`) et `stack` (`clamp(1.5rem, 1rem + 2vw, 2.5rem)`). Ils fournissent respectivement une marge latérale, une séparation de section et un rythme vertical fluides, sans imposer de hauteur fixe.
 
 Les variantes responsives de Tailwind CSS 4 permettent d'appliquer les styles à partir de seuils de largeur. Les valeurs par défaut de Tailwind sont disponibles; des breakpoints personnalisés ne doivent être introduits que si le contenu et la mise en page le justifient. Les dimensions finales seront validées sur des vues réelles, pas choisies uniquement d'après des appareils particuliers.
 
@@ -103,11 +110,10 @@ L'objectif est WCAG 2.2 niveau AA. Pour chaque composant interactif :
 
 Les animations doivent rester discrètes et respecter `prefers-reduced-motion`. Avec Tailwind CSS 4, les variantes de préférence de mouvement peuvent adapter les utilitaires; le mouvement ne doit jamais être indispensable à la compréhension ou à l'utilisation de l'interface.
 
-## Valeurs à confirmer
+## À valider pendant l'intégration
 
-- Nuances exactes du bleu et de l'orange, couleurs sémantiques associées et contrastes finaux.
-- Échelle typographique, graisse, interlignage et chargement de Quicksand.
-- Échelle d'espacement, largeurs de contenu, rayons et éventuelles ombres.
+- Ajustement visuel de l'échelle typographique et des espacements à partir des contenus réels.
+- Largeurs de contenu, rayons et éventuelles ombres.
 - Breakpoints personnalisés éventuels et comportements responsive détaillés.
 - États visuels des composants et comportements précis des carrousels.
 - Choix d'une bibliothèque de carrousel, si une bibliothèque s'avère nécessaire.

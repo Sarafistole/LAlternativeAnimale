@@ -1,14 +1,15 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const quicksand = localFont({
+  src: [
+    { path: "./fonts/quicksand-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/quicksand-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/quicksand-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/quicksand-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-quicksand",
+  display: "swap",
 });
 
 export const metadata = {
@@ -18,10 +19,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="fr" className={`${quicksand.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
