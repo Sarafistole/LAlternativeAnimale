@@ -7,7 +7,6 @@ const navigationItems = [
   { label: "Accueil", href: "/" },
   { label: "Prestations", href: "/prestations" },
   { label: "Tarifs", href: "/tarifs" },
-  { label: "Avis", href: "/avis" },
   { label: "À propos", href: "/a-propos" },
 ];
 const contactItem = { label: "Contact", href: "/contact" };
