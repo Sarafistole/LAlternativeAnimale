@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactCta from "@/components/ui/ContactCta";
+import MobileNavigation from "@/components/layout/MobileNavigation";
 
 const navigationItems = [
   { label: "Accueil", href: "/" },
@@ -9,6 +10,8 @@ const navigationItems = [
   { label: "Avis", href: "/avis" },
   { label: "À propos", href: "/a-propos" },
 ];
+const contactItem = { label: "Contact", href: "/contact" };
+const mobileNavigationItems = [...navigationItems, contactItem];
 
 export default function Header({ currentPath }) {
   return (
@@ -62,22 +65,18 @@ export default function Header({ currentPath }) {
             </ul>
           </nav>
 
-          <ContactCta isCurrent={currentPath === "/contact"}>
+          <ContactCta
+            href={contactItem.href}
+            isCurrent={currentPath === contactItem.href}
+          >
             Nous contacter
           </ContactCta>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="ml-auto grid size-9 shrink-0 place-content-center gap-1 rounded-full border border-brand-anthracite/20 bg-brand-white lg:hidden"
-        >
-          <span className="h-0.5 w-4 rounded-full bg-brand-anthracite" />
-          <span className="h-0.5 w-4 rounded-full bg-brand-anthracite" />
-          <span className="h-0.5 w-4 rounded-full bg-brand-anthracite" />
-        </div>
-        <span className="sr-only lg:hidden">
-          Emplacement réservé au menu mobile, non interactif.
-        </span>
+        <MobileNavigation
+          items={mobileNavigationItems}
+          currentPath={currentPath}
+        />
       </div>
     </header>
   );
