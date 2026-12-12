@@ -26,7 +26,7 @@ export default function TestimonialsPreview() {
       aria-labelledby="testimonials-title"
       className="bg-brand-white px-page"
     >
-      <div className="mx-auto max-w-7xl rounded-[2rem] bg-brand-cyan/10 px-4 py-10 sm:rounded-[2.5rem] sm:px-8 sm:py-12">
+      <div className="mx-auto max-w-7xl rounded-[2rem] bg-brand-cyan/10 px-0.5 py-10 sm:rounded-[2.5rem] sm:px-8 sm:py-12">
         <div className="mx-auto mb-6 flex max-w-3xl flex-col items-center gap-3 text-center sm:mb-8">
           <svg
             aria-hidden="true"

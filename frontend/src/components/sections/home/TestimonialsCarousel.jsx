@@ -275,7 +275,7 @@ export default function TestimonialsCarousel({ testimonials }) {
         aria-label="Carrousel de témoignages"
         aria-describedby="testimonials-carousel-instructions testimonials-carousel-keyboard-help"
         aria-roledescription="carrousel"
-        className="[touch-action:pan-y_pinch-zoom] overflow-clip px-4 py-5 [overflow-clip-margin:28px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
+        className="[touch-action:pan-y_pinch-zoom] overflow-clip px-0 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan sm:px-4 sm:[overflow-clip-margin:28px]"
         dir="rtl"
         role="region"
         tabIndex={0}
