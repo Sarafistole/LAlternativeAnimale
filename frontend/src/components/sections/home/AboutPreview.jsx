@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const values = ["Passion", "Respect", "Bienveillance"];
 
 export default function AboutPreview() {
@@ -51,9 +53,12 @@ export default function AboutPreview() {
         </ul>
 
         <div className="flex justify-center lg:col-start-2 lg:row-start-4 lg:justify-start">
-          <span className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-4 py-2 text-sm font-bold text-brand-white">
+          <Link
+            href="/a-propos"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-4 py-2 text-sm font-bold text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
+          >
             En savoir plus sur mon parcours
-          </span>
+          </Link>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ const navigationItems = [
   { label: "À propos", href: "/a-propos" },
 ];
 
-export default function Header() {
+export default function Header({ currentPath }) {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-anthracite/10 bg-brand-white">
       <div className="flex w-full items-center gap-4 px-page py-[clamp(0.625rem,_calc(0.554rem_+_0.36vw),_0.875rem)]">
@@ -34,31 +34,37 @@ export default function Header() {
         <div className="ml-auto hidden items-center gap-[clamp(2rem,_calc(1.077rem_+_1.442vw),_2.375rem)] lg:flex">
           <nav aria-label="Navigation principale" className="flex items-center">
             <ul className="flex items-center gap-[clamp(1rem,_calc(2.88vw_-_0.846rem),_1.75rem)]">
-              {navigationItems.map(({ label, href }) => (
-                <li key={href}>
-                  {href === "/" ? (
+              {navigationItems.map(({ label, href }) => {
+                const isCurrentPage = currentPath === href;
+
+                return (
+                  <li key={href}>
                     <Link
                       href={href}
-                      aria-current="page"
-                      className="flex min-h-[clamp(2.75rem,_calc(2.606rem_+_0.714vw),_3.25rem)] flex-col items-center justify-center gap-1 rounded-sm text-[clamp(0.875rem,_calc(0.83rem_+_0.223vw),_1.03125rem)] font-bold text-brand-orange-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
+                      aria-current={isCurrentPage ? "page" : undefined}
+                      className={`flex min-h-[clamp(2.75rem,_calc(2.606rem_+_0.714vw),_3.25rem)] items-center rounded-sm text-[clamp(0.875rem,_calc(0.83rem_+_0.223vw),_1.03125rem)] hover:text-brand-orange-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong ${
+                        isCurrentPage
+                          ? "flex-col justify-center gap-1 font-bold text-brand-orange-strong"
+                          : "font-semibold text-brand-anthracite"
+                      }`}
                     >
                       <span>{label}</span>
-                      <span
-                        aria-hidden="true"
-                        className="h-0.5 w-full rounded-full bg-brand-orange"
-                      />
+                      {isCurrentPage && (
+                        <span
+                          aria-hidden="true"
+                          className="h-0.5 w-full rounded-full bg-brand-orange"
+                        />
+                      )}
                     </Link>
-                  ) : (
-                    <span className="flex min-h-[clamp(2.75rem,_calc(2.606rem_+_0.714vw),_3.25rem)] items-center text-[clamp(0.875rem,_calc(0.83rem_+_0.223vw),_1.03125rem)] font-semibold text-brand-anthracite">
-                      {label}
-                    </span>
-                  )}
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
-          <ContactCta>Nous contacter</ContactCta>
+          <ContactCta isCurrent={currentPath === "/contact"}>
+            Nous contacter
+          </ContactCta>
         </div>
 
         <div

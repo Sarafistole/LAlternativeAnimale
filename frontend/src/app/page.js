@@ -8,7 +8,7 @@ import TestimonialsPreview from "@/components/sections/home/TestimonialsPreview"
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header currentPath="/" />
       <main className="flex flex-col gap-section">
         <Hero />
         <AboutPreview />

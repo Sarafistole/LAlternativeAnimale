@@ -2,7 +2,7 @@ import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 
 export const metadata = {
-  title: "Nous contacter | L'Alternative Animale",
+  title: "Nous contacter",
   description:
     "Les informations de contact de L'Alternative Animale seront ajoutées ultérieurement.",
 };
@@ -10,7 +10,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <>
-      <Header />
+      <Header currentPath="/contact" />
       <main className="flex flex-1 items-center px-page py-section">
         <section
           aria-labelledby="contact-page-title"
