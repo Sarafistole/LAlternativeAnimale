@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ContactCta from "@/components/ui/ContactCta";
 import { useEffect, useRef, useState } from "react";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
@@ -98,17 +99,27 @@ export default function MobileNavigation({ items, currentPath }) {
           {items.map(({ label, href }) => {
             const isCurrentPage = currentPath === href;
             const isContact = href === "/contact";
-            const linkClassName = isContact
-              ? `flex min-h-11 w-full items-center justify-center rounded-full bg-brand-orange px-4 py-2 font-bold text-brand-anthracite hover:bg-brand-orange-strong hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-strong ${
-                  isCurrentPage
-                    ? "ring-2 ring-brand-anthracite ring-offset-2"
-                    : ""
-                }`
-              : `flex min-h-11 w-full items-center rounded-lg border-l-4 px-4 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-strong ${
-                  isCurrentPage
-                    ? "border-brand-orange bg-brand-cyan/10 font-bold text-brand-orange-strong"
-                    : "border-transparent font-semibold text-brand-anthracite hover:bg-brand-cyan/10 hover:text-brand-orange-strong"
-                }`;
+            if (isContact) {
+              return (
+                <li key={href}>
+                  <ContactCta
+                    href={href}
+                    size="base"
+                    isCurrent={isCurrentPage}
+                    className="w-full"
+                    onClick={closeMenu}
+                  >
+                    {label}
+                  </ContactCta>
+                </li>
+              );
+            }
+
+            const linkClassName = `flex min-h-11 w-full items-center rounded-lg border-l-4 px-4 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-strong ${
+              isCurrentPage
+                ? "border-brand-orange bg-brand-cyan/10 font-bold text-brand-orange-strong"
+                : "border-transparent font-semibold text-brand-anthracite hover:bg-brand-cyan/10 hover:text-brand-orange-strong"
+            }`;
 
             return (
               <li key={href}>

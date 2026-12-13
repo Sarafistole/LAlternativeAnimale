@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Frontend L'Alternative Animale
 
-## Getting Started
+Application Next.js de la version vitrine (V0) de L'Alternative Animale.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 avec App Router
+- React 19
+- JavaScript / JSX
+- Tailwind CSS 4
+- Embla Carousel
+- Export statique Next.js
+
+## Développement
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est accessible localement sur `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Vérifications
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run format:check
+npm run format
+npm run build
+```
 
-## Learn More
+`npm run build` génère l'export statique dans `out/`. Ce dossier est ignoré par Git.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/` : routes, layout, métadonnées et styles globaux Next.js
+- `src/components/layout/` : en-tête, navigation mobile et pied de page
+- `src/components/sections/` : sections propres aux pages
+- `src/components/ui/` : éléments d'interface réutilisables
+- `src/content/` : données éditoriales structurées
+- `public/` : ressources publiques
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Routes principales
 
-## Deploy on Vercel
+- `/` : accueil
+- `/a-propos` : présentation
+- `/prestations` : liste des accompagnements
+- `/tarifs` : grille indicative
+- `/contact` : page provisoire
+- `/prestations/bilan-comportemental`
+- `/prestations/forfait-education`
+- `/prestations/forfait-reeducation-comportementale`
+- `/prestations/forfait-accompagnement-solitude`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contenus provisoires
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les témoignages fictifs ne sont utilisés qu'en environnement de développement. Les
+tarifs prévisionnels sont également visibles uniquement en développement et restent
+distincts de la présentation neutre destinée à la production.
+
+Les informations commerciales, photographies réelles et coordonnées définitives
+doivent être validées avant toute publication publique.

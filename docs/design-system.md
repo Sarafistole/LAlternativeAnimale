@@ -85,6 +85,8 @@ Les variantes responsives de Tailwind CSS 4 permettent d'appliquer les styles à
 
 Les composants réutilisables doivent exprimer un rôle compréhensible et partager les règles visuelles pertinentes sans devenir des abstractions génériques prématurées. Les CSS Modules sont possibles pour un besoin complexe ciblé; Tailwind reste la méthode privilégiée.
 
+`PhotoPlaceholder` affiche les emplacements photographiques provisoires avec un fond `brand-placeholder`, une bordure anthracite pointillée et le texte « Photo à importer ». Ses dimensions et proportions s'adaptent au contexte. Son rayon et celui des CTA utilisent le token `--radius-cta-photo` défini dans `globals.css`.
+
 La page d'accueil comprend :
 
 - un en-tête avec logo, navigation et appel à l'action;

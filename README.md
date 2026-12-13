@@ -75,6 +75,16 @@ La page de contact est provisoire : elle ne comporte pas encore de formulaire fo
 
 Certains contenus et médias restent volontairement à l'état de placeholders, dans l'attente de leur validation.
 
+### Données commerciales provisoires
+
+Le site est actuellement en développement. Les montants totaux présentés dans
+l'aperçu local proviennent du prévisionnel du business plan; les volumes de
+séances et les prix unitaires sont des simulations de conception. Les durées,
+modalités et tarifs définitifs seront validés par Alexandra avant publication.
+Le rendu de développement diffère volontairement de celui de l'export de
+production, qui conserve une présentation neutre tant que ces données ne sont
+pas validées.
+
 ---
 
 ## 3. Fonctionnalités déjà développées

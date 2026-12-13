@@ -5,6 +5,12 @@ import ContactBanner from "@/components/sections/home/ContactBanner";
 import Hero from "@/components/sections/home/Hero";
 import TestimonialsPreview from "@/components/sections/home/TestimonialsPreview";
 
+export const metadata = {
+  title: "Éducation canine | L'Alternative Animale",
+  description:
+    "Éducation et accompagnement comportemental des chiens dans le Vallespir et les Albères. Mieux comprendre votre chien et construire une relation de confiance au quotidien.",
+};
+
 export default function Home() {
   return (
     <>

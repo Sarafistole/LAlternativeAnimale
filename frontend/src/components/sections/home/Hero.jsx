@@ -5,7 +5,7 @@ const slides = [
     id: "original",
     title: "Mieux se comprendre, vivre mieux ensemble.",
     description:
-      "Éducation et accompagnement comportemental des chiens, près de Perpignan.",
+      "Chaque chien a sa personnalité, son histoire et ses besoins. Apprenons à mieux le comprendre pour construire, ensemble, une relation de confiance au quotidien.",
     ctaLabel: "Se faire accompagner",
     ctaHref: "/contact",
     variant: "original",
@@ -14,7 +14,7 @@ const slides = [
     id: "prestations",
     title: "Chaque chien est unique, son accompagnement aussi.",
     description:
-      "Découvrez nos prestations d'éducation et d'accompagnement comportemental canin, adaptées à votre chien et à votre quotidien.",
+      "Éducation, compréhension des comportements et accompagnement du quotidien : découvrez une approche pensée pour votre chien et votre relation.",
     ctaLabel: "En savoir plus",
     ctaHref: "/prestations",
     variant: "cyan",
@@ -23,7 +23,7 @@ const slides = [
     id: "a-propos",
     title: "Derrière chaque accompagnement, une rencontre.",
     description:
-      "Découvrez Alexandra, son approche de l'éducation canine et les valeurs qui guident son accompagnement.",
+      "Découvrez Alexandra, son histoire avec Buck et la conviction qui guide L'Alternative Animale : apprendre à mieux se comprendre pour avancer ensemble.",
     ctaLabel: "En savoir plus",
     ctaHref: "/a-propos",
     variant: "white",

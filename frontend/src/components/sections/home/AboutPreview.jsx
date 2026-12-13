@@ -1,6 +1,23 @@
-import Link from "next/link";
+import ContactCta from "@/components/ui/ContactCta";
+import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 
-const values = ["Passion", "Respect", "Bienveillance"];
+const values = [
+  {
+    title: "Comprendre avant d'agir",
+    description:
+      "Prendre le temps d'observer, d'écouter et de comprendre les comportements de chaque chien.",
+  },
+  {
+    title: "Respecter chaque individu",
+    description:
+      "Adapter les apprentissages à la personnalité, aux besoins et au rythme du chien, sans recourir à des méthodes douloureuses.",
+  },
+  {
+    title: "Avancer ensemble",
+    description:
+      "Donner aux humains des clés concrètes pour accompagner leur compagnon au quotidien et renforcer leur relation.",
+  },
+];
 
 export default function AboutPreview() {
   return (
@@ -11,9 +28,9 @@ export default function AboutPreview() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-y-5 lg:grid-cols-2 lg:items-center lg:gap-x-12 lg:gap-y-4">
         <h2
           id="about-preview-title"
-          className="text-center text-[clamp(1.1rem,5.5vw,2rem)] leading-tight font-bold whitespace-nowrap text-brand-orange lg:col-start-2 lg:row-start-1 lg:self-start lg:text-left lg:text-[clamp(1.75rem,2.8vw,2.5rem)]"
+          className="text-center text-[clamp(1.1rem,5.5vw,2rem)] leading-tight font-bold text-brand-orange lg:col-start-2 lg:row-start-1 lg:self-start lg:text-left lg:text-[clamp(1.75rem,2.8vw,2.5rem)]"
         >
-          Alex, votre accompagnante
+          Une passion née d&apos;une rencontre
         </h2>
 
         <div className="relative isolate mx-auto grid aspect-[4/3] w-full max-w-lg place-items-center lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mx-0">
@@ -21,44 +38,37 @@ export default function AboutPreview() {
             aria-hidden="true"
             className="absolute -bottom-3 -left-3 z-0 h-[96%] w-[96%] -rotate-3 rounded-[44%_56%_52%_48%] bg-brand-cyan"
           />
-          <div
-            role="img"
-            aria-label="Emplacement réservé à la future photographie d’Alex"
-            className="relative z-10 grid size-full place-items-center rounded-[2rem] border border-dashed border-brand-anthracite/30 bg-[#E7EAED] p-4 text-center"
-          >
-            <span
-              aria-hidden="true"
-              className="max-w-32 text-sm font-semibold text-brand-anthracite"
-            >
-              Photo d’Alex à venir
-            </span>
-          </div>
+          <PhotoPlaceholder className="relative z-10 size-full" />
         </div>
 
         <p className="text-base leading-relaxed text-brand-anthracite lg:col-start-2 lg:row-start-2">
-          Comportementaliste et éducatrice, je vous propose un accompagnement
-          personnalisé, bienveillant et respectueux des besoins de votre chien
-          et de votre relation.
+          Je suis Alexandra, fondatrice de L&apos;Alternative Animale. Mon
+          parcours auprès des animaux, et plus particulièrement l&apos;histoire
+          que j&apos;ai partagée avec mon chien Buck, m&apos;a appris une chose
+          essentielle : derrière un comportement difficile se trouve souvent un
+          besoin que nous n&apos;avons pas encore compris. Aujourd&apos;hui, je
+          souhaite transmettre cette approche aux humains qui veulent mieux
+          comprendre leur chien et construire avec lui une relation plus
+          sereine.
         </p>
 
-        <ul className="flex flex-nowrap items-center justify-center gap-1 sm:gap-2 lg:col-start-2 lg:row-start-3 lg:justify-start">
-          {values.map((value) => (
-            <li
-              key={value}
-              className="rounded-full bg-brand-cyan/10 px-2 py-2 text-sm leading-none font-bold whitespace-nowrap text-brand-cyan-strong sm:px-3"
-            >
-              {value}
+        <ul className="grid gap-3 sm:grid-cols-3 lg:col-start-2 lg:row-start-3 lg:grid-cols-1">
+          {values.map(({ title, description }) => (
+            <li key={title} className="rounded-2xl bg-brand-cyan/10 p-3">
+              <h3 className="text-sm font-bold text-brand-cyan-strong">
+                {title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-brand-anthracite">
+                {description}
+              </p>
             </li>
           ))}
         </ul>
 
         <div className="flex justify-center lg:col-start-2 lg:row-start-4 lg:justify-start">
-          <Link
-            href="/a-propos"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-4 py-2 text-sm font-bold text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-strong"
-          >
+          <ContactCta href="/a-propos" size="compact">
             En savoir plus sur mon parcours
-          </Link>
+          </ContactCta>
         </div>
       </div>
     </section>

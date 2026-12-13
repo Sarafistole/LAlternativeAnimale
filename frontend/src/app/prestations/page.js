@@ -5,7 +5,7 @@ import PrestationsContent from "@/components/sections/prestations/PrestationsCon
 export const metadata = {
   title: "Prestations",
   description:
-    "Découvrez les prestations d'éducation et d'accompagnement comportemental canin dans le Vallespir et les Albères.",
+    "Découvrez les prestations d'éducation et d'accompagnement comportemental pour les chiens dans le Vallespir et les Albères.",
 };
 
 export default function PrestationsPage() {

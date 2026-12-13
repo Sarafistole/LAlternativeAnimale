@@ -68,7 +68,7 @@ export default function Header({ currentPath }) {
             href={contactItem.href}
             isCurrent={currentPath === contactItem.href}
           >
-            Nous contacter
+            Contact
           </ContactCta>
         </div>
 

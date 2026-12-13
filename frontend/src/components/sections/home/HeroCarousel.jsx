@@ -103,22 +103,10 @@ export default function HeroCarousel({ slides }) {
                     className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-anthracite via-brand-anthracite to-brand-cyan-strong/40"
                   />
                 )}
-                <div
-                  className={`relative mx-auto grid w-full flex-1 grid-cols-1 items-center px-page pt-section pb-24 lg:pt-6 ${
-                    isOriginal
-                      ? "lg:grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] lg:gap-x-8"
-                      : ""
-                  }`}
-                >
-                  <div
-                    className={`mx-auto flex w-full max-w-2xl flex-col items-center text-center ${
-                      isOriginal
-                        ? "lg:col-start-2 lg:row-start-1 lg:mx-0 lg:items-start lg:text-left"
-                        : "lg:items-start lg:text-left"
-                    }`}
-                  >
+                <div className="relative mx-auto grid w-full flex-1 grid-cols-1 items-center px-page pt-section pb-24 lg:grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] lg:gap-x-8 lg:pt-6">
+                  <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center lg:col-start-2 lg:row-start-1 lg:mx-0 lg:items-start lg:text-left">
                     <h1
-                      className={`text-subheading leading-tight font-bold sm:text-heading ${
+                      className={`min-h-[2.6em] text-subheading leading-tight font-bold sm:text-heading ${
                         isOriginal
                           ? "text-brand-white"
                           : "text-brand-anthracite"
@@ -128,21 +116,15 @@ export default function HeroCarousel({ slides }) {
                       {slide.title}
                     </h1>
                     <p
-                      className={`mt-4 max-w-sm text-sm leading-relaxed ${
+                      className={`mt-4 min-h-[6em] max-w-sm text-sm leading-relaxed sm:min-h-[5em] lg:min-h-[4.5em] ${
                         isOriginal
                           ? "text-brand-white"
                           : "text-brand-anthracite"
-                      } ${isOriginal ? "" : "mx-auto lg:mx-0"}`}
+                      } mx-auto lg:mx-0`}
                     >
                       {slide.description}
                     </p>
-                    <div
-                      className={`mt-6 flex w-full justify-center ${
-                        isOriginal
-                          ? "lg:mt-4 lg:justify-start"
-                          : "lg:justify-start"
-                      }`}
-                    >
+                    <div className="mt-6 flex w-full justify-center lg:justify-start">
                       <ContactCta href={slide.ctaHref}>
                         {slide.ctaLabel}
                       </ContactCta>

@@ -3,10 +3,14 @@
 @theme {
   --color-brand-cyan: #08b1ee;
   --color-brand-orange: #ff8200;
+  --color-brand-orange-hover: #c25500;
   --color-brand-white: #ffffff;
   --color-brand-anthracite: #263442;
   --color-brand-cyan-strong: #05739b;
-  --color-brand-orange-strong: #a65500;
+  --color-brand-orange-strong: #ff8200;
+  --color-brand-placeholder: #e7eaed;
+
+  --radius-cta-photo: 1rem;
 
   --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
   --text-display--line-height: 1.1;
@@ -26,9 +30,9 @@
   --color-text-primary: var(--color-brand-anthracite);
   --color-text-inverse: var(--color-brand-white);
   --color-text-on-cyan: var(--color-brand-anthracite);
-  --color-text-on-orange: var(--color-brand-anthracite);
+  --color-text-on-orange: var(--color-brand-white);
   --color-link-cyan: var(--color-brand-cyan-strong);
-  --color-link-orange: var(--color-brand-orange-strong);
+  --color-link-orange: var(--color-brand-orange);
   --color-surface-page: var(--color-brand-white);
   --color-surface-inverse: var(--color-brand-anthracite);
   --color-surface-cyan: var(--color-brand-cyan);

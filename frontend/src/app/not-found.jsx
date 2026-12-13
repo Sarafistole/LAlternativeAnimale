@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import ContactCta from "@/components/ui/ContactCta";
 
 export const metadata = {
   title: "Page introuvable",
@@ -24,7 +24,7 @@ export default function NotFound() {
           </p>
           <div
             aria-hidden="true"
-            className="mx-auto my-6 grid size-16 place-items-center rounded-full bg-brand-orange/20 text-3xl"
+            className="mx-auto my-6 grid size-16 place-items-center rounded-full bg-brand-orange text-3xl"
           >
             🐾
           </div>
@@ -40,18 +40,17 @@ export default function NotFound() {
             en découvrant nos prestations.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-orange px-5 py-2.5 font-bold text-brand-anthracite transition-colors hover:bg-brand-orange-strong hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-strong motion-reduce:transition-none"
-            >
+            <ContactCta href="/" size="base">
               Retour à l&apos;accueil
-            </Link>
-            <Link
+            </ContactCta>
+            <ContactCta
               href="/prestations"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-brand-cyan px-5 py-2.5 font-bold text-brand-anthracite transition-colors hover:bg-brand-cyan/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-strong motion-reduce:transition-none"
+              variant="secondary"
+              size="base"
+              textTone="anthracite"
             >
               Voir les prestations
-            </Link>
+            </ContactCta>
           </div>
         </section>
       </main>
